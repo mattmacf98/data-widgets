@@ -1,6 +1,6 @@
 {
 	"name": "@mattmacf1998/data-widgets",
-	"version": "0.0.2",
+	"version": "0.0.4",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
