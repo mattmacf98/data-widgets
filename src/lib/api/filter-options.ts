@@ -3,7 +3,7 @@ import type {
   DashboardFilterTypes,
 } from './dashboard-filter-types';
 
-export interface FilterOption {
+interface FilterOption {
   name: string;
   id: string;
 }
@@ -13,7 +13,7 @@ export interface TimeframeFilter {
   end: string;
 }
 
-export type FilterOptions = Record<
+type FilterOptions = Record<
   Exclude<DashboardFilterType, 'timeframe'>,
   FilterOption[]
 > & {

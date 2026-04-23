@@ -6,7 +6,7 @@ import type { AggregationMethod } from './aggregation-method-schema';
 import { CustomQueryStage } from './custom-query-stage';
 import type { WindowMethod } from './window-method-schema';
 
-export const truncateBySeconds = (secs: number): Expression.DateTrunc => ({
+const truncateBySeconds = (secs: number): Expression.DateTrunc => ({
   $dateTrunc: {
     date: '$time_received',
     unit: 'second',

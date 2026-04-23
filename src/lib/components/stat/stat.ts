@@ -1,8 +1,8 @@
 import type { JsonObject, JsonValue, RequireExactlyOne } from 'type-fest';
 
-export type DataValue = number | string | boolean | JsonObject | JsonValue[];
+type DataValue = number | string | boolean | JsonObject | JsonValue[];
 
-export type ExtractionResult = RequireExactlyOne<{
+type ExtractionResult = RequireExactlyOne<{
   value: DataValue;
   error: string;
 }>;

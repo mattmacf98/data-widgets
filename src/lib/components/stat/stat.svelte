@@ -1,12 +1,11 @@
 <script lang="ts">
-import { toStore } from 'svelte/store';
 import type { JsonObject } from 'type-fest';
 
 import type { StatNode } from '$lib/api/dashboard';
 
 import type { FilterMatchParams } from '$lib/api/filter-match-stage';
 import {
-  createFilteredDataQuery,
+  buildFilteredDataMql,
   type FilteredDataQueryParams,
 } from '$lib/api/filtered-data';
 
@@ -16,15 +15,15 @@ import NumberValue from './number-value.svelte';
 import ObjectValue from './object-value.svelte';
 import { extractValueFromData } from './stat';
 import StringValue from './string-value.svelte';
-import type { Credentials } from '@viamrobotics/sdk';
+import { createDataQuery } from '@viamrobotics/svelte-sdk';
+import type { DataClient } from '@viamrobotics/sdk';
 
 interface Props {
   node: StatNode;
   filterMatchParams: FilterMatchParams;
-  credentials: Credentials;
 }
 
-const { node, filterMatchParams, credentials }: Props = $props();
+const { node, filterMatchParams }: Props = $props();
 
 const currentOrgId = "04307f0a-27c7-4b60-acba-99de6528ec6f"
 
@@ -46,13 +45,24 @@ const filteredDataParams = $derived<FilteredDataQueryParams>({
   refetchInterval: node.refetchIntervalS * 1000,
 });
 
-const filteredDataQuery = createFilteredDataQuery(
-  toStore(() => filteredDataParams),
-  credentials
+const dataQuery = createDataQuery(
+  'tabularDataByMQL',
+  (): Parameters<DataClient['tabularDataByMQL']> => [
+    currentOrgId,
+    buildFilteredDataMql(
+      filteredDataParams.filterMatchParams,
+      filteredDataParams.dataCaptureParams,
+      filteredDataParams.windowMethod,
+      filteredDataParams.aggregationMethod
+    ),
+    filteredDataParams.filterMatchParams.useHotDataStore,
+  ],
+  () => ({
+    enabled: filteredDataParams.organizationID !== undefined,
+  })
 );
-
-const data = $derived(filteredDataQuery.data?.[0]);
-const result = $derived(data ? extractValueFromData(data) : undefined);
+const data = $derived(dataQuery.data?.[0]);
+const result = $derived(data ? extractValueFromData(data as JsonObject) : undefined);
 const { value: valueResult, error } = $derived(
   result ?? { value: undefined, error: undefined }
 );

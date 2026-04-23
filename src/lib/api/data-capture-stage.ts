@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export type DataCaptureParams = z.infer<typeof dataCaptureParamsSchema>;
 
-export const dataCaptureParamsSchema = z.object({
+const dataCaptureParamsSchema = z.object({
   resourceName: z.string().optional(),
   captureMethod: z.string().optional(),
 });

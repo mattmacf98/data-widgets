@@ -3,6 +3,7 @@
     import type { StatNode as StatNodeType } from '$lib/api/dashboard';
 	import type { FilterMatchParams } from '$lib/api/filter-match-stage';
 	import type { Credentials } from '@viamrobotics/sdk';
+	import { ViamAppProvider } from '@viamrobotics/svelte-sdk';
 
     const node: StatNodeType = {
         title: 'Test Stat',
@@ -44,4 +45,6 @@
     };
 </script>
 
-<StatNode node={node} filterMatchParams={filterMatchParams} credentials={credentials} />
+<ViamAppProvider credentials={credentials} serviceHost="https://app.viam.com">
+    <StatNode node={node} filterMatchParams={filterMatchParams} />
+</ViamAppProvider>

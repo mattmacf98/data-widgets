@@ -10,14 +10,14 @@ import type {
   MethodSum,
 } from './dashboard';
 
-export type Method = z.infer<typeof methodSchema>;
-export type MethodErrors = z.inferFormattedError<typeof methodSchema>;
-export type MethodType = Exclude<Method['oneofKind'], undefined>;
+type Method = z.infer<typeof methodSchema>;
+type MethodErrors = z.inferFormattedError<typeof methodSchema>;
+type MethodType = Exclude<Method['oneofKind'], undefined>;
 
-export type CustomQueryMethod = z.infer<typeof customQuerySchema>;
-export type CustomQueryErrors = z.inferFormattedError<typeof customQuerySchema>;
+type CustomQueryMethod = z.infer<typeof customQuerySchema>;
+type CustomQueryErrors = z.inferFormattedError<typeof customQuerySchema>;
 
-export const customQuerySchema = z.object({
+const customQuerySchema = z.object({
   stages: z.array(CustomQueryStage),
 });
 
