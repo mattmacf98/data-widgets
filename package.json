@@ -37,6 +37,7 @@
 		}
 	},
 	"peerDependencies": {
+		"@viamrobotics/prime-core": ">=0.1",
 		"svelte": "^5.0.0"
 	},
 	"publishConfig": {
