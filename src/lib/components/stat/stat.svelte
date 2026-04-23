@@ -16,13 +16,15 @@ import NumberValue from './number-value.svelte';
 import ObjectValue from './object-value.svelte';
 import { extractValueFromData } from './stat';
 import StringValue from './string-value.svelte';
+import type { Credentials } from '@viamrobotics/sdk';
 
 interface Props {
   node: StatNode;
   filterMatchParams: FilterMatchParams;
+  credentials: Credentials;
 }
 
-const { node, filterMatchParams }: Props = $props();
+const { node, filterMatchParams, credentials }: Props = $props();
 
 const currentOrgId = "04307f0a-27c7-4b60-acba-99de6528ec6f"
 
@@ -45,7 +47,8 @@ const filteredDataParams = $derived<FilteredDataQueryParams>({
 });
 
 const filteredDataQuery = createFilteredDataQuery(
-  toStore(() => filteredDataParams)
+  toStore(() => filteredDataParams),
+  credentials
 );
 
 const data = $derived(filteredDataQuery.data?.[0]);

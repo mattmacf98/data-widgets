@@ -15,6 +15,7 @@ import { type FilterMatchParams, filterMatchStage } from './filter-match-stage';
 import { limitStage } from './limit-stage';
 import { dashboardKeys } from './query-keys';
 import type { WindowMethod } from './window-method-schema';
+import type { Credentials } from '@viamrobotics/sdk';
 
 export interface FilteredDataQueryParams {
   organizationID: string | undefined;
@@ -26,7 +27,8 @@ export interface FilteredDataQueryParams {
 }
 
 export const createFilteredDataQuery = (
-  params: Readable<FilteredDataQueryParams>
+  params: Readable<FilteredDataQueryParams>,
+  credentials: Credentials
 ) => {
 
   const queryOptions = derived([params], ([$params]) =>
@@ -62,7 +64,7 @@ export const createFilteredDataQuery = (
           $params.windowMethod,
           $params.aggregationMethod
         );
-        const client = await getSDKClient();
+        const client = await getSDKClient(credentials);
         const data = await client.dataClient.tabularDataByMQL(
           $params.organizationID,
           mql,
