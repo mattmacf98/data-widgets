@@ -1,10 +1,12 @@
 {
 	"name": "@mattmacf1998/data-widgets",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "vite build && pnpm prepack",
+		"package": "svelte-package",
+		"prepack": "svelte-package",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -15,11 +17,37 @@
 		"test": "npm run test:unit -- --run",
 		"knip": "npx knip --include files,exports,types"
 	},
+	"files": [
+		"dist",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*",
+		"!dist/vitest-examples/**",
+		"!dist/assets/**"
+	],
+	"sideEffects": [
+		"**/*.css"
+	],
+	"svelte": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"peerDependencies": {
+		"svelte": "^5.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"devDependencies": {
 		"@eslint/compat": "^2.0.4",
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^7.0.1",
 		"@sveltejs/kit": "^2.57.0",
+		"@sveltejs/package": "^2.5.7",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@tailwindcss/forms": "^0.5.11",
 		"@tailwindcss/typography": "^0.5.19",
@@ -45,14 +73,19 @@
 		"vitest-browser-svelte": "^2.1.0"
 	},
 	"dependencies": {
+		"@ag-grid-community/client-side-row-model": "^32.3.9",
+		"@ag-grid-community/styles": "^32.3.9",
+		"@sveltejs/adapter-static": "^3.0.10",
 		"@tanstack/svelte-query": "^6.1.20",
 		"@types/lodash-es": "^4.17.12",
 		"@viamrobotics/prime-core": "^0.1.18",
 		"@viamrobotics/sdk": "^0.69.0",
 		"@viamrobotics/svelte-sdk": "^1.2.0",
+		"@zag-js/dialog": "^1.40.0",
 		"bson": "^7.2.0",
 		"lodash-es": "^4.18.1",
 		"mongoose": "^9.5.0",
+		"tailwind-merge": "^3.5.0",
 		"type-fest": "^5.6.0",
 		"zod": "^4.3.6"
 	}
