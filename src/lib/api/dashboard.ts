@@ -1,0 +1,191 @@
+//TODO: actually move proto here and generate types from it
+
+
+/**
+ * @generated from protobuf message dashboard.v1.StatNode
+ */
+export interface StatNode {
+    /**
+     * @generated from protobuf field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from protobuf field: string resource_name = 2;
+     */
+    resourceName: string;
+    /**
+     * @generated from protobuf field: double refetch_interval_s = 3;
+     */
+    refetchIntervalS: number;
+    /**
+     * @generated from protobuf field: string units = 4;
+     */
+    units: string;
+    /**
+     * @generated from protobuf field: string capture_method = 5;
+     */
+    captureMethod: string;
+    /**
+     * @generated from protobuf field: dashboard.v1.WindowMethod window = 6;
+     */
+    window?: WindowMethod;
+    /**
+     * @generated from protobuf field: dashboard.v1.AggregationMethod aggregation = 7;
+     */
+    aggregation?: AggregationMethod;
+}
+
+/**
+ * @generated from protobuf message dashboard.v1.WindowMethod
+ */
+export interface WindowMethod {
+    /**
+     * @generated from protobuf field: double duration_s = 1;
+     */
+    durationS: number;
+    /**
+     * @generated from protobuf field: string path = 2;
+     */
+    path: string;
+    /**
+     * @generated from protobuf oneof: method
+     */
+    method: {
+        oneofKind: "none";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodNone none = 3;
+         */
+        none: MethodNone;
+    } | {
+        oneofKind: "count";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodCount count = 4;
+         */
+        count: MethodCount;
+    } | {
+        oneofKind: "average";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodAvg average = 5;
+         */
+        average: MethodAvg;
+    } | {
+        oneofKind: "min";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodMin min = 6;
+         */
+        min: MethodMin;
+    } | {
+        oneofKind: "max";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodMax max = 7;
+         */
+        max: MethodMax;
+    } | {
+        oneofKind: "sum";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodSum sum = 8;
+         */
+        sum: MethodSum;
+    } | {
+        oneofKind: "customQuery";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodCustomQuery custom_query = 9;
+         */
+        customQuery: MethodCustomQuery;
+    } | {
+        oneofKind: undefined;
+    };
+}
+/**
+ * @generated from protobuf message dashboard.v1.AggregationMethod
+ */
+export interface AggregationMethod {
+    /**
+     * @generated from protobuf oneof: method
+     */
+    method: {
+        oneofKind: "none";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodNone none = 2;
+         */
+        none: MethodNone;
+    } | {
+        oneofKind: "count";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodCount count = 3;
+         */
+        count: MethodCount;
+    } | {
+        oneofKind: "average";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodAvg average = 4;
+         */
+        average: MethodAvg;
+    } | {
+        oneofKind: "min";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodMin min = 5;
+         */
+        min: MethodMin;
+    } | {
+        oneofKind: "max";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodMax max = 6;
+         */
+        max: MethodMax;
+    } | {
+        oneofKind: "sum";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodSum sum = 7;
+         */
+        sum: MethodSum;
+    } | {
+        oneofKind: "customQuery";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodCustomQuery custom_query = 8;
+         */
+        customQuery: MethodCustomQuery;
+    } | {
+        oneofKind: undefined;
+    };
+}
+
+/**
+ * @generated from protobuf message dashboard.v1.MethodNone
+ */
+export interface MethodNone {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodCount
+ */
+export interface MethodCount {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodAvg
+ */
+export interface MethodAvg {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodMin
+ */
+export interface MethodMin {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodMax
+ */
+export interface MethodMax {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodSum
+ */
+export interface MethodSum {
+}
+/**
+ * @generated from protobuf message dashboard.v1.MethodCustomQuery
+ */
+export interface MethodCustomQuery {
+    /**
+     * @generated from protobuf field: repeated string stages = 1;
+     */
+    stages: string[];
+}

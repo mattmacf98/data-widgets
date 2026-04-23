@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.ts';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+/*
+  Prime core base styles copied locally to avoid its package-local
+  @config directive, which fails resolution in this app's build.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:host {
+  display: block;
+}
+
+:host([hidden]) {
+  display: none;
+}
