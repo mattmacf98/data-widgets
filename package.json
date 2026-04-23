@@ -78,7 +78,7 @@
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@tanstack/svelte-query": "^6.1.20",
 		"@types/lodash-es": "^4.17.12",
-		"@viamrobotics/prime-core": "^0.1.18",
+		"@viamrobotics/prime-core": "0.1.15",
 		"@viamrobotics/sdk": "^0.69.0",
 		"@viamrobotics/svelte-sdk": "^1.2.0",
 		"@zag-js/dialog": "^1.40.0",
