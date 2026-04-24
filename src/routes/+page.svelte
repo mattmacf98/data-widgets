@@ -62,12 +62,10 @@
             filterMatchParams={filterMatchParams}
             organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
         />
-        <div class="h-[30%] overflow-y-auto">
-            <DashboardTable
-                node={tableNode}
-                filterMatchParams={filterMatchParams}
-                organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
-            />
-        </div>
+        <DashboardTable
+            node={tableNode}
+            filterMatchParams={filterMatchParams}
+            organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
+        />
     </div>
 </ViamAppProvider>
