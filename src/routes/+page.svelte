@@ -1,6 +1,7 @@
 <script lang="ts">
     import StatNode from '$lib/components/stat/stat.svelte';
-    import type { StatNode as StatNodeType } from '$lib/api/dashboard';
+    import DashboardTable from '$lib/components/table/table.svelte';
+    import type { StatNode as StatNodeType, TableNode } from '$lib/api/dashboard';
 	import type { FilterMatchParams } from '$lib/api/filter-match-stage';
 	import type { Credentials } from '@viamrobotics/sdk';
 	import { ViamAppProvider } from '@viamrobotics/svelte-sdk';
@@ -26,6 +27,15 @@
             },
         },
     };
+    const tableNode: TableNode = {
+        title: 'Test Table',
+        resourceName: 'sensor',
+        refetchIntervalS: 60,
+        captureMethod: 'Readings',
+        displayMethod: {
+            oneofKind: undefined,
+        },
+    };
 
     const filterMatchParams: FilterMatchParams = {
         useHotDataStore: false,
@@ -46,5 +56,18 @@
 </script>
 
 <ViamAppProvider credentials={credentials} serviceHost="https://app.viam.com">
-    <StatNode node={node} filterMatchParams={filterMatchParams} />
+    <div class="flex h-screen flex-col gap-4">
+        <StatNode
+            node={node}
+            filterMatchParams={filterMatchParams}
+            organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
+        />
+        <div class="h-[30%] overflow-y-auto">
+            <DashboardTable
+                node={tableNode}
+                filterMatchParams={filterMatchParams}
+                organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
+            />
+        </div>
+    </div>
 </ViamAppProvider>

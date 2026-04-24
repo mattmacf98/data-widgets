@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { methodSchema } from './method-schemas';
 
-const windowMethodSchema = z.object({
+export const windowMethodSchema = z.object({
   path: z.string().min(1, 'Path cannot be empty'),
   durationS: z.number().positive('Duration must be greater than 0'),
   method: methodSchema,

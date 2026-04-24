@@ -21,14 +21,14 @@ import type { DataClient } from '@viamrobotics/sdk';
 interface Props {
   node: StatNode;
   filterMatchParams: FilterMatchParams;
+  organizationID: string;
 }
 
-const { node, filterMatchParams }: Props = $props();
+const { node, filterMatchParams, organizationID }: Props = $props();
 
-const currentOrgId = "04307f0a-27c7-4b60-acba-99de6528ec6f"
 
 const filteredDataParams = $derived<FilteredDataQueryParams>({
-  organizationID: currentOrgId,
+  organizationID,
   filterMatchParams,
   dataCaptureParams: {
     resourceName: node.resourceName,
@@ -48,7 +48,7 @@ const filteredDataParams = $derived<FilteredDataQueryParams>({
 const dataQuery = createDataQuery(
   'tabularDataByMQL',
   (): Parameters<DataClient['tabularDataByMQL']> => [
-    currentOrgId,
+    organizationID,
     buildFilteredDataMql(
       filteredDataParams.filterMatchParams,
       filteredDataParams.dataCaptureParams,

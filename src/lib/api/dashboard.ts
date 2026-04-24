@@ -189,3 +189,75 @@ export interface MethodCustomQuery {
      */
     stages: string[];
 }
+
+/**
+ * @generated from protobuf message dashboard.v1.TableNodeColumn
+ */
+export interface TableNodeColumn {
+    /**
+     * If not specified, the heading is the window method path.
+     *
+     * @generated from protobuf field: optional string heading = 1;
+     */
+    heading?: string;
+    /**
+     * @generated from protobuf field: string units = 2;
+     */
+    units: string;
+    /**
+     * @generated from protobuf field: optional dashboard.v1.WindowMethod window = 3;
+     */
+    window?: WindowMethod;
+    /**
+     * @generated from protobuf field: optional dashboard.v1.AggregationMethod aggregation = 4;
+     */
+    aggregation?: AggregationMethod;
+}
+/**
+ * @generated from protobuf message dashboard.v1.TableNodeColumns
+ */
+export interface TableNodeColumns {
+    /**
+     * @generated from protobuf field: repeated dashboard.v1.TableNodeColumn columns = 1;
+     */
+    columns: TableNodeColumn[];
+}
+/**
+ * @generated from protobuf message dashboard.v1.TableNode
+ */
+export interface TableNode {
+    /**
+     * @generated from protobuf field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from protobuf field: string resource_name = 2;
+     */
+    resourceName: string;
+    /**
+     * @generated from protobuf field: double refetch_interval_s = 3;
+     */
+    refetchIntervalS: number;
+    /**
+     * @generated from protobuf field: string capture_method = 4;
+     */
+    captureMethod: string;
+    /**
+     * @generated from protobuf oneof: display_method
+     */
+    displayMethod: {
+        oneofKind: "columns";
+        /**
+         * @generated from protobuf field: dashboard.v1.TableNodeColumns columns = 5;
+         */
+        columns: TableNodeColumns;
+    } | {
+        oneofKind: "customQuery";
+        /**
+         * @generated from protobuf field: dashboard.v1.MethodCustomQuery custom_query = 6;
+         */
+        customQuery: MethodCustomQuery;
+    } | {
+        oneofKind: undefined;
+    };
+}

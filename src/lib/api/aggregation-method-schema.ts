@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { methodSchema } from './method-schemas';
 
-const aggregationMethodSchema = z.object({
+export const aggregationMethodSchema = z.object({
   method: methodSchema,
 });
 
