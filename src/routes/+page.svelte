@@ -33,7 +33,7 @@
         locationIDs: ["0rm03p4lnj"],
         fragmentDerivedMachineIDs: [],
         timeframe: {
-            start: 'now-1h',
+            start: 'now-6h',
             end: 'now',
         },
     };

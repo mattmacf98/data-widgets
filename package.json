@@ -37,7 +37,6 @@
 		}
 	},
 	"peerDependencies": {
-		"@viamrobotics/prime-core": ">=0.1",
 		"svelte": "^5.0.0"
 	},
 	"publishConfig": {
@@ -76,10 +75,10 @@
 	"dependencies": {
 		"@ag-grid-community/client-side-row-model": "^32.3.9",
 		"@ag-grid-community/styles": "^32.3.9",
+		"@internationalized/date": "^3.12.1",
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@tanstack/svelte-query": "^6.1.20",
 		"@types/lodash-es": "^4.17.12",
-		"@viamrobotics/prime-core": "0.1.5",
 		"@viamrobotics/sdk": "^0.69.0",
 		"@viamrobotics/svelte-sdk": "^1.2.0",
 		"@zag-js/dialog": "^1.40.0",
