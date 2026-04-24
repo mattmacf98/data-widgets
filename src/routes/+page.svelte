@@ -3,8 +3,10 @@
     import DashboardTable from '$lib/components/table/table.svelte';
     import type { StatNode as StatNodeType, TableNode } from '$lib/api/dashboard';
 	import type { FilterMatchParams } from '$lib/api/filter-match-stage';
+	import type { TimeSeriesNode } from '$lib/api/dashboard';
 	import type { Credentials } from '@viamrobotics/sdk';
 	import { ViamAppProvider } from '@viamrobotics/svelte-sdk';
+	import TimeSeries from '$lib/components/time-series/time-series.svelte';
 
     const node: StatNodeType = {
         title: 'Test Stat',
@@ -37,6 +39,33 @@
         },
     };
 
+    const timeSeriesNode: TimeSeriesNode = {
+        title: 'Test Time Series',
+        lines: [
+            {
+                title: 'Test Line',
+                resourceName: 'sensor',
+                captureMethod: 'Readings',
+                units: 'mV',
+                window: {
+                    durationS: 60,
+                    path: 'readings.voltage_mv',
+                    method: {
+                        oneofKind: 'average',
+                        average: {},
+                    },
+                },
+                aggregation: {
+                    method: {
+                        oneofKind: 'average',
+                        average: {},
+                    },
+                },
+            },
+        ],
+        refetchIntervalS: 60,
+    };
+
     const filterMatchParams: FilterMatchParams = {
         useHotDataStore: false,
         machineIDs: [],
@@ -55,15 +84,20 @@
     };
 </script>
 
-<ViamAppProvider credentials={credentials} serviceHost="https://app.viam.com">
+<ViamAppProvider  credentials={credentials} serviceHost="https://app.viam.com" >
     <div class="flex h-screen flex-col gap-4">
-        <StatNode
+        <!-- <StatNode
             node={node}
             filterMatchParams={filterMatchParams}
             organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
         />
         <DashboardTable
             node={tableNode}
+            filterMatchParams={filterMatchParams}
+            organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
+        /> -->
+        <TimeSeries
+            node={timeSeriesNode}
             filterMatchParams={filterMatchParams}
             organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
         />

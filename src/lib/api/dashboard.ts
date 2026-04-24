@@ -261,3 +261,58 @@ export interface TableNode {
         oneofKind: undefined;
     };
 }
+
+/**
+ * @generated from protobuf message dashboard.v1.TimeSeriesNode
+ */
+export interface TimeSeriesNode {
+    /**
+     * @generated from protobuf field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from protobuf field: double refetch_interval_s = 2;
+     */
+    refetchIntervalS: number;
+    /**
+     * @generated from protobuf field: optional double y_axis_min = 3;
+     */
+    yAxisMin?: number;
+    /**
+     * @generated from protobuf field: optional double y_axis_max = 4;
+     */
+    yAxisMax?: number;
+    /**
+     * @generated from protobuf field: repeated dashboard.v1.TimeSeriesLine lines = 5;
+     */
+    lines: TimeSeriesLine[];
+}
+/**
+ * @generated from protobuf message dashboard.v1.TimeSeriesLine
+ */
+export interface TimeSeriesLine {
+    /**
+     * @generated from protobuf field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from protobuf field: string units = 2;
+     */
+    units: string;
+    /**
+     * @generated from protobuf field: string resource_name = 3;
+     */
+    resourceName: string;
+    /**
+     * @generated from protobuf field: string capture_method = 4;
+     */
+    captureMethod: string;
+    /**
+     * @generated from protobuf field: dashboard.v1.WindowMethod window = 5;
+     */
+    window?: WindowMethod;
+    /**
+     * @generated from protobuf field: dashboard.v1.AggregationMethod aggregation = 6;
+     */
+    aggregation?: AggregationMethod;
+}
