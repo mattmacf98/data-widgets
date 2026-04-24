@@ -57,8 +57,8 @@
                 },
                 aggregation: {
                     method: {
-                        oneofKind: 'average',
-                        average: {},
+                        oneofKind: 'none',
+                        none: {},
                     },
                 },
             },
@@ -85,21 +85,23 @@
 </script>
 
 <ViamAppProvider  credentials={credentials} serviceHost="https://app.viam.com" >
-    <div class="flex h-screen flex-col gap-4">
-        <!-- <StatNode
+    <div class="flex flex-col gap-4 h-screen">
+        <StatNode
             node={node}
             filterMatchParams={filterMatchParams}
             organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
         />
-        <DashboardTable
-            node={tableNode}
-            filterMatchParams={filterMatchParams}
-            organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
-        /> -->
         <TimeSeries
             node={timeSeriesNode}
             filterMatchParams={filterMatchParams}
             organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
         />
+        <div class="h-1/3 w-full">
+            <DashboardTable
+                node={tableNode}
+                filterMatchParams={filterMatchParams}
+                organizationID="04307f0a-27c7-4b60-acba-99de6528ec6f"
+            />
+        </div>
     </div>
 </ViamAppProvider>

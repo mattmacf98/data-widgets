@@ -105,7 +105,7 @@ const x = $derived(
     .range([margin.left, size.width - margin.right])
 );
 
-const dataExtentY = $derived(extent(flattened, ([_dx, dy]) => dy));
+const dataExtentY = $derived(extent(flattened, ([, dy]) => dy));
 const [yMin, yMax] = $derived(
   domain?.y
     ? [domain.y[0] ?? dataExtentY[0], domain.y[1] ?? dataExtentY[1]]
@@ -167,7 +167,7 @@ const onMove = (event: PointerEvent) => {
 
 <div
   bind:this={div}
-  class={twMerge('relative overflow-hidden', className)}
+  class={twMerge('relative overflow-visible', className)}
 >
   <svg
     {...size}

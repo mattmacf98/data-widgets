@@ -19,6 +19,7 @@ import TimeSeries from '$lib/components/graph/time-series/time-series.svelte';
 import type { TimeSeriesLine, TimeSeriesNode } from './time-series-schemas';
 import { createDataQuery } from '@viamrobotics/svelte-sdk';
 import type { DataClient } from '@viamrobotics/sdk';
+import { extractReadingsFromResult } from './timeseries-monitor';
 
 interface Props {
   node: TimeSeriesNode;
@@ -108,17 +109,17 @@ const dataQuery = createDataQuery(
   })
 );
 
-// const timeSeriesExtractionResult = $derived(
-//   dataQuery.data.map((data) => data ?? emptyReadingsExtractionResult)
-// );
+const timeSeriesExtractionResult = $derived(
+  extractReadingsFromResult(dataQuery.data, node.lines[0])
+);
 
-// const didOmitNaNReadings = $derived(
-//   timeSeriesExtractionResult.some((entry) => entry.didOmitNaNReadings)
-// );
+const didOmitNaNReadings = $derived(
+  timeSeriesExtractionResult.didOmitNaNReadings
+);
 
-// const didOmitInfiniteReadings = $derived(
-//   timeSeriesExtractionResult.some((entry) => entry.didOmitInfiniteReadings)
-// );
+const didOmitInfiniteReadings = $derived(
+  timeSeriesExtractionResult.didOmitInfiniteReadings
+);
 
 $effect(() => {
   const result: LineItem[] = [];
@@ -130,15 +131,15 @@ $effect(() => {
     const loading = dataQuery.isFetching ?? false;
     if (!loading) {
       if (line.aggregation?.method.oneofKind === 'none') {
-        const objectData = dataQuery.data?.[i];
-        if (objectData === undefined || !('dataByID' in objectData) || objectData.dataByID === undefined) {
+        const dataByID = timeSeriesExtractionResult?.dataByID;
+        if (dataByID === undefined) {
           continue;
         }
-        const dataByID = objectData.dataByID as Record<string, { time: number; value: number }[]>;
         for (const [id, data] of Object.entries(dataByID)) {
           const lineIndex = result.length;
+          const updatedTitle = line.title + '-' + id;
           result.push({
-            label: line.title,
+            label: updatedTitle,
             data: data.map<[number, number]>(
               ({ time, value }: { time: number; value: number }) => [
                 Number(time),
@@ -147,15 +148,20 @@ $effect(() => {
             ),
             loading: false,
             hidden: hiddenLineIndices.includes(lineIndex),
-            line,
+            line: { ...line, title: updatedTitle },
           });
         }
       } else {
-        const data = dataQuery.data
+        const data = timeSeriesExtractionResult.data;
         const lineIndex = result.length;
         result.push({
           label: line.title,
-          data: data!.map(({ time, value }) => [Number(time), value]),
+           data: data.map<[number, number]>(
+              ({ time, value }: { time: number; value: number }) => [
+                Number(time),
+                value,
+              ]
+            ),
           loading,
           hidden: hiddenLineIndices.includes(lineIndex),
           line,
@@ -276,7 +282,7 @@ const toggleLineVisibility = (index: number) => {
     {#if node.title}
       <h3 class="pb-2">{node.title}</h3>
     {/if}
-    {#if !dismissedWarnings.nanReadings}
+    {#if didOmitNaNReadings && !dismissedWarnings.nanReadings}
       <span class="inline-flex w-full items-center justify-between gap-2">
         <span class="inline-flex gap-2">
           <Icon
@@ -294,7 +300,7 @@ const toggleLineVisibility = (index: number) => {
         />
       </span>
     {/if}
-    {#if !dismissedWarnings.infiniteReadings}
+    {#if didOmitInfiniteReadings && !dismissedWarnings.infiniteReadings}
       <span class="inline-flex w-full items-center justify-between gap-2">
         <span class="inline-flex gap-2">
           <Icon
